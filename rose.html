@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LORA BLOOM | لورا بلوم</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --pink:#d99aa9;
+    --dark-pink:#a85e75;
+    --light-pink:#f9edf0;
+    --cream:#fffaf7;
+    --brown:#59434a;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    background:var(--cream);
+    color:var(--brown);
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+header{
+    background:#fffaf7;
+    padding:17px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 15px #0000000a;
+}
+
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:27px;
+    color:var(--dark-pink);
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+.logo span{
+    display:block;
+    font-family:'Cairo',sans-serif;
+    font-size:11px;
+    letter-spacing:3px;
+    text-align:center;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+nav a{
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--dark-pink);
+}
+
+.cart-button{
+    background:var(--dark-pink);
+    color:white;
+    border:0;
+    padding:9px 18px;
+    border-radius:25px;
+    font-size:14px;
+}
+
+.hero{
+    min-height:520px;
+    display:flex;
+    align-items:center;
+    padding:70px 10%;
+    background:
+    linear-gradient(90deg,#3c1e2930,#3c1e2975),
+    url('images/hero.jpg') center/cover no-repeat,
+    linear-gradient(120deg,#f7dce3,#f9edf0);
+    color:white;
+}
+
+.hero-content{
+    max-width:550px;
+}
+
+.hero small{
+    letter-spacing:4px;
+    font-family:'Playfair Display',serif;
+    font-size:16px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:58px;
+    margin:15px 0;
+}
+
+.hero p{
+    font-size:17px;
+    line-height:2;
+    margin-bottom:25px;
+}
+
+.main-button{
+    display:inline-block;
+    background:white;
+    color:var(--dark-pink);
+    padding:12px 30px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.main-button:hover{
+    background:var(--dark-pink);
+    color:white;
+}
+
+section{
+    padding:75px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-title small{
+    color:var(--dark-pink);
+    letter-spacing:3px;
+    font-family:'Playfair Display',serif;
+}
+
+.section-title h2{
+    font-size:32px;
+    margin:8px 0;
+}
+
+.section-title p{
+    color:#927d83;
+    font-size:14px;
+}
+
+.filters{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:35px;
+}
+
+.filter-btn{
+    border:1px solid #e8c6d0;
+    background:white;
+    color:var(--dark-pink);
+    padding:9px 20px;
+    border-radius:25px;
+    transition:.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+    background:var(--dark-pink);
+    color:white;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.product-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 25px #00000009;
+    transition:.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-6px);
+}
+
+.product-card img{
+    width:100%;
+    height:245px;
+    object-fit:cover;
+    display:block;
+    background:#f8e9ed;
+}
+
+.product-info{
+    padding:18px;
+    text-align:center;
+}
+
+.product-info h3{
+    font-size:17px;
+    margin-bottom:7px;
+}
+
+.product-info p{
+    color:#a36d7e;
+    font-weight:bold;
+    margin-bottom:13px;
+}
+
+.add-button{
+    width:100%;
+    background:var(--dark-pink);
+    color:white;
+    border:0;
+    padding:10px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.add-button:hover{
+    background:#81465b;
+}
+
+.about{
+    background:#f9edf0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:45px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+    border-radius:15px;
+    background:#f1dce2;
+}
+
+.about-text small{
+    color:var(--dark-pink);
+    font-family:'Playfair Display',serif;
+    letter-spacing:3px;
+}
+
+.about-text h2{
+    font-size:32px;
+    margin:12px 0;
+}
+
+.about-text p{
+    line-height:2.2;
+    color:#806d73;
+    margin-bottom:15px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    text-align:center;
+}
+
+.feature{
+    padding:25px 15px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 5px 20px #00000008;
+}
+
+.feature .symbol{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.feature h3{
+    color:var(--dark-pink);
+    margin-bottom:8px;
+}
+
+.feature p{
+    color:#927d83;
+    font-size:13px;
+    line-height:1.9;
+}
+
+.contact{
+    background:#f9edf0;
+    text-align:center;
+}
+
+.contact p{
+    line-height:2;
+    margin:10px 0 20px;
+}
+
+.contact-button{
+    display:inline-block;
+    background:var(--dark-pink);
+    color:white;
+    padding:12px 30px;
+    border-radius:25px;
+}
+
+footer{
+    background:#59434a;
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size:13px;
+}
+
+.cart-panel{
+    position:fixed;
+    top:0;
+    left:-420px;
+    width:380px;
+    max-width:90%;
+    height:100%;
+    background:white;
+    z-index:300;
+    padding:25px;
+    box-shadow:0 0 30px #00000020;
+    transition:.3s;
+    overflow-y:auto;
+}
+
+.cart-panel.open{
+    left:0;
+}
+
+.cart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #eee;
+    padding-bottom:15px;
+    margin-bottom:20px;
+}
+
+.close-cart{
+    border:0;
+    background:none;
+    font-size:25px;
+    color:var(--dark-pink);
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+.cart-item h4{
+    font-size:14px;
+}
+
+.cart-item p{
+    color:var(--dark-pink);
+    font-size:13px;
+}
+
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.quantity button{
+    border:0;
+    background:#f9edf0;
+    color:var(--dark-pink);
+    width:25px;
+    height:25px;
+    border-radius:50%;
+}
+
+.remove-item{
+    border:0;
+    background:none;
+    color:#b34d65;
+    font-size:12px;
+}
+
+.cart-total{
+    margin:25px 0;
+    font-weight:bold;
+    font-size:19px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.checkout{
+    width:100%;
+    border:0;
+    background:#238b55;
+    color:white;
+    padding:13px;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.empty-cart{
+    text-align:center;
+    color:#927d83;
+    padding:30px 0;
+}
+
+@media(max-width:900px){
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+}
+
+@media(max-width:600px){
+    header{
+        padding:13px 5%;
+        flex-wrap:wrap;
+        gap:12px;
+    }
+
+    nav{
+        order:3;
+        width:100%;
+        justify-content:center;
+        gap:15px;
+        flex-wrap:wrap;
+    }
+
+    nav a{
+        font-size:12px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    .hero{
+        min-height:430px;
+        padding:50px 7%;
+    }
+
+    .hero h1{
+        font-size:39px;
+    }
+
+    section{
+        padding:55px 5%;
+    }
+
+    .products{
+        gap:12px;
+    }
+
+    .product-card img{
+        height:170px;
+    }
+
+    .product-info{
+        padding:12px;
+    }
+
+    .product-info h3{
+        font-size:14px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="logo">
+        LORA BLOOM
+        <span>لورا بلوم</span>
+    </a>
+
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#products">منتجاتنا</a>
+        <a href="#about">حكايتنا</a>
+        <a href="#contact">تواصل معنا</a>
+    </nav>
+
+    <button class="cart-button" onclick="openCart()">
+         السلة (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<!-- الواجهة الرئيسية -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <small>FLOWERS & GIFTS</small>
+        <h1>Flowers make<br>life beautiful</h1>
+        <p>
+            لأن لكل لحظة جميلة حكاية،
+            نصنع لك باقات ورد وهدايا
+            تضيف لمسة من الحب والجمال.
+        </p>
+        <a href="#products" class="main-button">اكتشفي مجموعتنا</a>
+    </div>
+</section>
+
+<!-- المنتجات -->
+<section id="products">
+    <div class="section-title">
+        <small>OUR COLLECTION</small>
+        <h2>مجموعتنا المميزة</h2>
+        <p>اختاري هديتك المفضلة وشاركي من تحبين أجمل اللحظات.</p>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all',this)">الكل</button>
+        <button class="filter-btn" onclick="filterProducts('flowers',this)">باقات الورد</button>
+        <button class="filter-btn" onclick="filterProducts('gifts',this)">صناديق وهدايا</button>
+        <button class="filter-btn" onclick="filterProducts('events',this)">المناسبات</button>
+    </div>
+
+    <div class="products" id="products-container">
+
+        <div class="product-card" data-category="flowers">
+            <img src="roses.jpg" alt="باقة الورد الوردي">
+            <div class="product-info">
+                <h3>باقة الورد الوردي</h3>
+                <p>100 ريال</p>
+                <button class="add-button" onclick="addToCart('باقة الورد الوردي',85)">أضيفي إلى السلة</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="flowers">
+            <img src="red.jpg" alt="باقةاالورد الأحمر">
+            <div class="product-info">
+                <h3>باقة الورد الأحمر</h3>
+                <p>120 ريال</p>
+                <button class="add-button" onclick="addToCart('باقة الحب الأحمر',120)">أضيفي إلى السلة</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="flowers">
+            <img src="spring.jpg" alt="باقة الربيع">
+            <div class="product-info">
+                <h3>باقة الربيع</h3>
+                <p>110 ريال</p>
+                <button class="add-button" onclick="addToCart('باقة الربيع',110)">أضيفي إلى السلة</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="gifts">
+            <img src="flower.jpg" alt="صندوق الورد">
+            <div class="product-info">
+                <h3>صندوق الورد</h3>
+                <p>145 ريال</p>
+                <button class="add-button" onclick="addToCart('صندوق الورد',145)">أضيفي إلى السلة</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="gifts">
+            <img src="chocolate.jpg" alt="صندوق الشوكولاتة">
+            <div class="product-info">
+                <h3>صندوق الشوكولاتة</h3>
+                <p>75 ريال</p>
+                <button class="add-button" onclick="addToCart('صندوق الشوكولاتة',75)">أضيفي إلى السلة</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="gifts">
+            <img src="teddyy.jpg" alt="دبدوب مع ورد">
+            <div class="product-info">
+                <h3>دبدوب مع ورد</h3>
+                <p>75ريال</p>
+                <button class="add-button" onclick="addToCart('دبدوب مع ورد',115)">أضيفي إلى السلة</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="events">
+            <img src="birthday.jpg" alt="ورد عيد الميلاد">
+            <div class="product-info">
+                <h3>ورد عيد الميلاد</h3>
+                <p>150 ريال</p>
+                <button class="add-button" onclick="addToCart('ورد عيد الميلاد',150)">أضيفي إلى السلة</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="events">
+            <img src="graduation.jpg" alt="باقة التخرج">
+            <div class="product-info">
+                <h3>باقة التخرج</h3>
+                <p>125 ريال</p>
+                <button class="add-button" onclick="addToCart('باقة التخرج',125)">أضيفي إلى السلة</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- حكايتنا مع الورد -->
+<section class="about" id="about">
+    <img src="story.jpg" alt="حكايتنا مع الورد">
+
+    <div class="about-text">
+        <small>OUR STORY</small>
+        <h2>حكايتنا مع الورد</h2>
+        <p>
+            في لورا بلوم نؤمن أن الورود ليست مجرد أزهار،
+            بل هي لغة جميلة تعبّر عن الحب والاهتمام
+            وتخلّد أجمل الذكريات.
+        </p>
+        <p>
+            نهتم بتفاصيل كل باقة، ونختار الألوان
+            والتنسيقات بعناية لنقدم لك هدية
+            تحمل مشاعر جميلة وتترك أثراً لا يُنسى.
+        </p>
+    </div>
+</section>
+
+<!-- المميزات: تظهر مرة واحدة بعد حكايتنا -->
+<section id="features">
+    <div class="section-title">
+        <small>WHY LORA BLOOM</small>
+        <h2>لماذا تختاريننا؟</h2>
+        <p>نهتم بأدق التفاصيل لتكون تجربتك أجمل.</p>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <div class="symbol"></div>
+            <h3>تنسيقات مميزة</h3>
+            <p>باقات ورد بتنسيقات أنيقة وألوان متناسقة.</p>
+        </div>
+
+        <div class="feature">
+            <div class="symbol"></div>
+            <h3>هدايا لكل مناسبة</h3>
+            <p>أفكار هدايا جميلة لمختلف مناسباتك.</p>
+        </div>
+
+        <div class="feature">
+            <div class="symbol"></div>
+            <h3>اهتمام بالتفاصيل</h3>
+            <p>نحرص على تقديم تجربة مليئة بالجمال والاهتمام.</p>
+        </div>
+    </div>
+</section>
+
+<!-- تواصل معنا -->
+<section class="contact" id="contact">
+    <div class="section-title">
+        <small>CONTACT US</small>
+        <h2>يسعدنا تواصلك معنا</h2>
+        <p>للطلبات والاستفسارات، تواصلي معنا عبر واتساب.</p>
+    </div>
+
+    <a class="contact-button" href="https://wa.me/96658758485" target="_blank">
+        تواصلي عبر واتساب
+    </a>
+</section>
+
+<footer>
+    <p>LORA BLOOM © 2026 - جميع الحقوق محفوظة</p>
+    <p>صُنع بكل حب 💗</p>
+</footer>
+
+<!-- سلة التسوق -->
+<div class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+        <h2>سلة التسوق 🛍️</h2>
+        <button class="close-cart" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+        <span>الإجمالي:</span>
+        <span><span id="cart-total">0</span> ريال</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">إتمام الطلب عبر واتساب</button>
+</div>
+
+<script>
+let cart = [];
+
+function openCart(){
+    document.getElementById('cart-panel').classList.add('open');
+}
+
+function closeCart(){
+    document.getElementById('cart-panel').classList.remove('open');
+}
+
+function addToCart(name,price){
+    let item = cart.find(product => product.name === name);
+
+    if(item){
+        item.quantity++;
+    }else{
+        cart.push({
+            name:name,
+            price:price,
+            quantity:1
+        });
+    }
+
+    updateCart();
+    openCart();
+}
+
+function updateCart(){
+    let cartItems = document.getElementById('cart-items');
+    let total = 0;
+    let count = 0;
+
+    cartItems.innerHTML = '';
+
+    if(cart.length === 0){
+        cartItems.innerHTML = '<div class="empty-cart">سلتك فارغة حالياً 💗</div>';
+    }
+
+    cart.forEach((item,index) => {
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <div>
+                    <h4>${item.name}</h4>
+                    <p>${item.price} ريال</p>
+                    <button class="remove-item" onclick="removeItem(${index})">حذف</button>
+                </div>
+
+                <div class="quantity">
+                    <button onclick="changeQuantity(${index},-1)">-</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="changeQuantity(${index},1)">+</button>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById('cart-total').textContent = total;
+    document.getElementById('cart-count').textContent = count;
+}
+
+function changeQuantity(index,change){
+    cart[index].quantity += change;
+
+    if(cart[index].quantity <= 0){
+        cart.splice(index,1);
+    }
+
+    updateCart();
+}
+
+function removeItem(index){
+    cart.splice(index,1);
+    updateCart();
+}
+
+function checkout(){
+    if(cart.length === 0){
+        alert('السلة فارغة، أضيفي منتجاً أولاً.');
+        return;
+    }
+
+    let message = 'مرحباً، أرغب في طلب المنتجات التالية:\n\n';
+    let total = 0;
+
+    cart.forEach(item => {
+        message += `${item.name} - الكمية: ${item.quantity} - السعر: ${item.price * item.quantity} ريال\n`;
+        total += item.price * item.quantity;
+    });
+
+    message += `\nالإجمالي: ${total} ريال`;
+
+    // استبدلي الرقم برقم واتساب المتجر مع مفتاح الدولة
+    let phone = '966500000000';
+
+    window.open(
+        'https://wa.me/' + phone + '?text=' + encodeURIComponent(message),
+        '_blank'
+    );
+}
+
+function filterProducts(category,button){
+    let products = document.querySelectorAll('.product-card');
+
+    products.forEach(product => {
+        if(category === 'all' || product.dataset.category === category){
+            product.style.display = 'block';
+        }else{
+            product.style.display = 'none';
+        }
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+}
+
+updateCart();
+</script>
+
+</body>
+</html>
